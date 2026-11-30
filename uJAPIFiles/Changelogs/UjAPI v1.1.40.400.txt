@@ -1,0 +1,31 @@
+Changes:
+
+New Natives:
+
+native SetCloseGameOnExit								takes boolean isCloseGame returns nothing
+//
+native IsWar3ImageInRange								takes war3Image whichImage, war3Image otherImage, real distance returns boolean
+native IsWar3ImageInRangeXY								takes war3Image whichImage, real x, real y, real distance returns boolean
+native IsWar3ImageInRangeLoc							takes war3Image whichImage, location whichLocation, real distance returns boolean
+//
+native IsSpecialEffectInRange							takes effect whichEffect, effect otherEffect, real distance returns boolean
+native IsSpecialEffectInRangeXY							takes effect whichEffect, real x, real y, real distance returns boolean
+native IsSpecialEffectInRangeLoc						takes effect whichEffect, location whichLocation, real distance returns boolean
+//
+native IsTrackableInRange								takes trackable whichtrackable, trackable otherTrackable, real distance returns boolean
+native IsTrackableInRangeXY								takes trackable whichtrackable, real x, real y, real distance returns boolean
+native IsTrackableInRangeLoc							takes trackable whichtrackable, location whichLocation, real distance returns boolean
+//
+native IsWidgetInRange									takes widget whichWidget, widget otherWidget, real distance returns boolean
+native IsWidgetInRangeXY								takes widget whichWidget, real x, real y, real distance returns boolean
+native IsWidgetInRangeLoc								takes widget whichWidget, location whichLocation, real distance returns boolean
+//
+native IsDestructableInRange							takes destructable whichDestructable, destructable otherDestructable, real distance returns boolean
+native IsDestructableInRangeXY							takes destructable whichDestructable, real x, real y, real distance returns boolean
+native IsDestructableInRangeLoc							takes destructable whichDestructable, location whichLocation, real distance returns boolean
+//
+native IsItemInRange									takes item whichItem, item otherItem, real distance returns boolean
+native IsItemInRangeXY									takes item whichItem, real x, real y, real distance returns boolean
+native IsItemInRangeLoc									takes item whichItem, location whichLocation, real distance returns boolean
+//
+1. Fixed Ability Field API breaking on abilities with 5 levels or higher.
