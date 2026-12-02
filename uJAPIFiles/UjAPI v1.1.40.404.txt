@@ -1,0 +1,9 @@
+Changes:
+
+1. Fixed SetMouseScreenPosition not using isRelative in GetCursorPosition. (Thanks nasini17)
+2. Fixed GetMouseScreenPixelX using ClientToScreen instead of ScreenToClient. (Thanks nasini17)
+3. Fixed GetMouseScreenPixelY using ClientToScreen instead of ScreenToClient. (Thanks nasini17)
+4. Added ScreenToClient in SetMouseScreenPixelX. (Thanks nasini17)
+5. Added ScreenToClient in SetMouseScreenPixelY. (Thanks nasini17)
+6. Fixed internal inverted position of tileBackground and blendAll in SetFrameBackdropTexture. (Thanks nasini17)
+7. Added UI update whenever CUnit::SetStringField is called for Name/ProperName/Portrait/Icon. (Thanks nasini17)
