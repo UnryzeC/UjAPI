@@ -7,3 +7,4 @@ Changes:
 5. Added ScreenToClient in SetMouseScreenPixelY. (Thanks nasini17)
 6. Fixed internal inverted position of tileBackground and blendAll in SetFrameBackdropTexture. (Thanks nasini17)
 7. Added UI update whenever CUnit::SetStringField is called for Name/ProperName/Portrait/Icon. (Thanks nasini17)
+8. Fixed incorrect CNetSession processing on 1.28.5, which was essentially breaking any and all Network events, rendering game unplayable. (Thanks nasini17)
