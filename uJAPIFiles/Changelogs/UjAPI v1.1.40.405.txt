@@ -1,0 +1,3 @@
+Changes:
+
+1. Fixed SetFrameTexture/SetFrameTextureEx internally using tilebackground as TRUE, now it's FALSE.
