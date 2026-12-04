@@ -4762,6 +4762,7 @@ native TextFileWriteLine								takes textfilehandle whichTextFile, string text 
 native GetUjAPIVersion									takes nothing returns string
 native GetGameVersion									takes nothing returns string
 native GetLocale										takes nothing returns string
+native SetCloseGameOnExit								takes boolean isCloseGame returns nothing
 
 native GetMiscDataString								takes string sectionName, string optionName, integer index returns string
 native SetMiscDataString								takes string sectionName, string optionName, integer index, string value returns nothing
@@ -5903,6 +5904,10 @@ native GetWar3ImageAnimationOffsetPercent				takes war3image whichWar3Image retu
 native SetWar3ImageAnimationOffsetPercent				takes war3image whichWar3Image, real percent returns nothing
 native IsWar3ImageAnimationFrozen						takes war3image whichWar3Image returns boolean
 native SetWar3ImageAnimationFrozen						takes war3image whichWar3Image, boolean isFreeze returns nothing
+
+native IsWar3ImageInRange								takes war3image whichWar3Image, war3image otherWar3Image, real distance returns boolean
+native IsWar3ImageInRangeXY								takes war3image whichWar3Image, real x, real y, real distance returns boolean
+native IsWar3ImageInRangeLoc							takes war3image whichWar3Image, location whichLocation, real distance returns boolean
 //
 
 //============================================================================
@@ -5984,6 +5989,10 @@ native GetFilterSpecialEffect							takes nothing returns effect
 native GetEnumSpecialEffect								takes nothing returns effect
 
 native EnumSpecialEffectsInRange						takes real x, real y, real radius, boolexpr filter, code handlerFunc returns nothing
+
+native IsSpecialEffectInRange							takes effect whichEffect, effect otherEffect, real distance returns boolean
+native IsSpecialEffectInRangeXY							takes effect whichEffect, real x, real y, real distance returns boolean
+native IsSpecialEffectInRangeLoc						takes effect whichEffect, location whichLocation, real distance returns boolean
 //
 
 //============================================================================
@@ -6066,6 +6075,10 @@ native GetFilterTrackable								takes nothing returns trackable
 native GetEnumTrackable									takes nothing returns trackable
 
 native EnumTrackablesInRange							takes real x, real y, real radius, boolexpr filter, code handlerFunc returns nothing
+
+native IsTrackableInRange								takes trackable whichtrackable, trackable otherTrackable, real distance returns boolean
+native IsTrackableInRangeXY								takes trackable whichtrackable, real x, real y, real distance returns boolean
+native IsTrackableInRangeLoc							takes trackable whichtrackable, location whichLocation, real distance returns boolean
 //
 
 //============================================================================
@@ -6151,6 +6164,10 @@ native SetWidgetAnimationOffsetPercent					takes widget whichWidget, real percen
 native IsWidgetAnimationFrozen							takes widget whichWidget returns boolean
 native SetWidgetAnimationFrozen							takes widget whichWidget, boolean isFreeze returns nothing
 
+native IsWidgetInRange									takes widget whichWidget, widget otherWidget, real distance returns boolean
+native IsWidgetInRangeXY								takes widget whichWidget, real x, real y, real distance returns boolean
+native IsWidgetInRangeLoc								takes widget whichWidget, location whichLocation, real distance returns boolean
+
 native TriggerRegisterWidgetEvent						takes trigger whichTrigger, widget whichWidget, widgetevent whichWidgetEvent returns event
 //
 
@@ -6234,6 +6251,10 @@ native GetDestructableAnimationOffsetPercent			takes destructable whichDestructa
 native SetDestructableAnimationOffsetPercent			takes destructable whichDestructable, real percent returns nothing
 native IsDestructableAnimationFrozen					takes destructable whichDestructable returns boolean
 native SetDestructableAnimationFrozen					takes destructable whichDestructable, boolean isFreeze returns nothing
+
+native IsDestructableInRange							takes destructable whichDestructable, destructable otherDestructable, real distance returns boolean
+native IsDestructableInRangeXY							takes destructable whichDestructable, real x, real y, real distance returns boolean
+native IsDestructableInRangeLoc							takes destructable whichDestructable, location whichLocation, real distance returns boolean
 
 native EnumDestructablesInRange							takes real x, real y, real radius, boolexpr filter, code handlerFunc returns nothing
 //
@@ -6362,6 +6383,10 @@ native GetItemAnimationOffsetPercent					takes item whichItem returns real
 native SetItemAnimationOffsetPercent					takes item whichItem, real percent returns nothing
 native IsItemAnimationFrozen							takes item whichItem returns boolean
 native SetItemAnimationFrozen							takes item whichItem, boolean isFreeze returns nothing
+
+native IsItemInRange									takes item whichItem, item otherItem, real distance returns boolean
+native IsItemInRangeXY									takes item whichItem, real x, real y, real distance returns boolean
+native IsItemInRangeLoc									takes item whichItem, location whichLocation, real distance returns boolean
 
 native EnumItemsInRange									takes real x, real y, real radius, boolexpr filter, code handlerFunc returns nothing
 //
@@ -7205,6 +7230,7 @@ native AddFrameSlider 									takes framehandle whichFrame returns framehandle
 //
 
 // CListBox / CMenu / CPopupMenu / CRadioGroup API
+native GetFrameMenu										takes framehandle whichFrame returns framehandle // This is only used by CPopupMenu
 native GetFrameItemsBorder 								takes framehandle whichFrame returns real
 native SetFrameItemsBorder 								takes framehandle whichFrame, real value returns nothing
 native GetFrameItemsHeight 								takes framehandle whichFrame returns real
