@@ -1,0 +1,16 @@
+Changes:
+
+New Natives:
+
+native GetMouseSpeedFactor								takes nothing returns real
+native SetMouseSpeedFactor								takes real factor returns nothing
+native GetKeyboardSpeedFactor							takes nothing returns real
+native SetKeyboardSpeedFactor							takes real factor returns nothing
+
+1. Added Animation Smoother via settings.
+2. Added Enhanced Loading via settings.
+	Note: this is an experimental setting, this should make maps load around 50%+ faster.
+3. Reworked SetProjectileSpeed, now it uses a wrapper CProjectile for handling.
+	Note: this fixed a desync, since regardless of the Projectile type it was handled via CBullet.
+4. Fixed internal CWidget::GetPosition, to default to sync X/Y and grab cached Z.
+	Note: this should also fix possible cases of desync that were left.
