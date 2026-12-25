@@ -1,0 +1,7 @@
+Changes:
+
+1. Changes to vertex colour now affect doodads.
+2. Changes to vertex colour now affect destructables.
+3. Changes to vertex colour now affect items.
+4. Fixed incorrect Warcraft 3 IsWindow active, which was causing some Input events to not be sent, even when window was active.
+5. Fixed fatal error on ShowDoodad.
