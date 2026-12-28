@@ -11,3 +11,31 @@ native GetDoodadTypeId									takes doodad whichDoodad returns integer
 5. Fixed fatal error on ShowDoodad.
 6. All VertexColour internal processing rewritten.
 7. Fixed items being permanently disabled when unit is loaded to a cargo and then unloaded.
+8. Fixed exception throw from HexToInt, when invalid string was passed.
+9. Added sanity check to ConvertAddress, so invalid addresses won't be accepted.
+10. Added sanity check to Group natives, this fixes GroupForEachUnit crash.
+11. Reworked GroupForEachUnit, now each group has its own iterator, instead of one global.
+12. Added call safety to SyncHashtable natives, passing null to hashtable no longer causes crash.
+13. Fixed crash on CreateProjectile when invalid id was passed.
+14. Added internal safety to CAgent::Base::IsDescendant, now it checks if data exists first, before checking descendants.
+15. Fixed fatal error from EnumHandlesOfType.
+16. Fixed fatal error from GetTriggerPlayerMouse natives, when called outside the event.
+17. Fixed fatal error from GetTrade natives, when called outside the event.
+18. Fixed IsInRange crashing on trackables and on things that lacked Position pointer in the struct.
+  Note: It's instead handled by axis, which works globally. Things that do have Position pointer, use its data instead.
+19. All natives that set texture now have a 260 character path limit, as things over this limit would crash the game.
+20. Added internal fix to SetControlStyle, so things that do not inherit from CControl don't call internal update function, as they do not have it.
+21. Fixed fatal error from GetSkinDataString.
+22. Fixed fatal error from SetBuffField, if provided field was 0.
+23. Fixed fatal error from RevealUnit.
+  Note: this was due to Bprv not being in a buff list, and missing nullptr check on its creation internally.
+24. Fixed fatal error from SetBuffRemainingDuration when buff had no owner, or time was set to negative numbers.
+25. Fixed fatal error from SetBuffDuration when buff had no owner, or time was set to negative numbers.
+26. Fixed fatal error from HandleListEnumByType when invalid baseTypeId was provided.
+27. Fixed fatal error from GetItemAbilityByIndex when negative index was provided.
+28. Fixed fatal error from MorphUnitToTypeId nwhen hero was morphed to a non-hero unit.
+29. MorphUnitToTypeId can no longer morpph unit to hero and wise-versa.
+30. Fixed potential fatal error from GetUnitOrderByIndex.
+31. Fixed fatal error from IsTargetAllowed when invalid data was provided.
+32. Fixed fatal error on SaveHashtable... natives when hashtable was null.
+33. Fixed fatal error on LoadHashtable... natvies when hashtable was null.
