@@ -39,3 +39,16 @@ native GetDoodadTypeId									takes doodad whichDoodad returns integer
 31. Fixed fatal error from IsTargetAllowed when invalid data was provided.
 32. Fixed fatal error on SaveHashtable... natives when hashtable was null.
 33. Fixed fatal error on LoadHashtable... natvies when hashtable was null.
+34. Reduced wait time for UjAPI.dll's load to process.
+35. Added CGxDeviceD3D index and vertex buffer limit increase.
+36. Added error print if OP limit or TriggerSleepAction happened in ExecuteCode and ExecuteFuncEx.
+37. Fixed SetFrameControlStyle from crashing on unsupported frame types.
+38. Fixed incorrectly processed UNIT_RF_ANIMATION_WALK_SPEED, it was returning run speed instead.
+39. Added rocessing of UNIT_RF_ANIMATION_RUN_SPEED, it was missing.
+40. Disabled EnableUnitInventory working on dead units.
+41. Disabled EnableUnitInventoryOrder working on dead units.
+42. Disabled EnableUnitMovement working on dead units.
+43. Disabled EnableUnitMovementOrder working on dead units.
+44. Disabled EnableUnitAttackBase working on dead units.
+45. Disabled EnableUnitAttack working on dead units.
+46. Disabled EnableUnitAttackOrder working on dead units.
